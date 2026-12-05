@@ -178,6 +178,9 @@ def test_ci_wires_the_gate_with_a_label_opt_out(repo_root: Path) -> None:
     assert "needs.changes.outputs.visual" in guard
     assert "no-visual-change" in guard, "the documented opt-out must be wired"
     assert "pull_request" in guard, "a push has no PR body to inspect"
+    assert "release-please--" in guard, (
+        "a release-please PR only bumps versions; it has no screen to show"
+    )
     assert "changes" in job["needs"]
     steps = yaml.dump(job["steps"])
     assert "scripts/visual_evidence_gate.py" in steps
