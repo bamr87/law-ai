@@ -443,6 +443,10 @@ jobs:
   # no visual effect. Fork contributors cannot label their own PR, so the
   # gate's second branch — a new or changed file under docs/images/ — stays as
   # the label-free escape hatch.
+  #
+  # Release-please PRs are exempt: they only bump versions and changelogs
+  # (frontend/package.json trips the `visual` filter), nobody can screenshot a
+  # version bump, and no label opts them out, so every release PR failed here.
   # ---------------------------------------------------------------------------
   visual-evidence:
     name: Visual Evidence Gate
@@ -451,6 +455,7 @@ jobs:
     needs: [spec-gate, changes]
     if: >-
       github.event_name == 'pull_request' &&
+      !startsWith(github.head_ref, 'release-please--') &&
       needs.changes.outputs.visual == 'true' &&
       !contains(github.event.pull_request.labels.*.name, 'no-visual-change')
     steps:
