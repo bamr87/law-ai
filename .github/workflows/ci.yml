@@ -443,6 +443,12 @@ jobs:
   # no visual effect. Fork contributors cannot label their own PR, so the
   # gate's second branch — a new or changed file under docs/images/ — stays as
   # the label-free escape hatch.
+  #
+  # The label is read live from the API, not from the event payload: Dependabot
+  # (and any bot) adds labels after it opens the PR, so the opening run's
+  # payload never carries them and a re-run replays that same payload. Reading
+  # at run time lets a label added later count on a re-run, without adding
+  # `labeled` to the whole workflow's triggers.
   # ---------------------------------------------------------------------------
   visual-evidence:
     name: Visual Evidence Gate
@@ -451,23 +457,50 @@ jobs:
     needs: [spec-gate, changes]
     if: >-
       github.event_name == 'pull_request' &&
-      needs.changes.outputs.visual == 'true' &&
-      !contains(github.event.pull_request.labels.*.name, 'no-visual-change')
+      needs.changes.outputs.visual == 'true'
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
-      - uses: actions/checkout@v7
+      - name: Read the PR's labels now
+        id: labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PAYLOAD_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          # Live read; on an API failure fall back to the payload's labels
+          # (the strict side: no label seen means the gate runs).
+          if labels="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" --paginate --jq '.[].name')"; then
+            :
+          else
+            echo "::warning::could not read live labels; using the event payload"
+            labels="$(printf '%s' "$PAYLOAD_LABELS" | tr ',' '\n')"
+          fi
+          if printf '%s\n' "$labels" | grep -qx 'no-visual-change'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "no-visual-change label present: gate not required"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.labels.outputs.skip != 'true'
+        uses: actions/checkout@v7
         with:
           # The gate diffs against the PR base, so the merge-base must exist.
           fetch-depth: 0
-      - uses: actions/setup-python@v7
+      - if: steps.labels.outputs.skip != 'true'
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Collect the changed files
+        if: steps.labels.outputs.skip != 'true'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           git diff --name-only "$BASE_SHA...$HEAD_SHA" | tee changed.txt
       - name: Require a screenshot or a docs/images change
+        if: steps.labels.outputs.skip != 'true'
         env:
           # Body text is untrusted input; passing it through the environment
           # rather than interpolating it into the shell keeps a PR title/body
