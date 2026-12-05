@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/bamr87/law-ai/compare/v0.4.0...v0.4.1) (2026-12-05)
+
+
+### Fixed
+
+* **lsat-static:** wrap the card head so Overview does not scroll sideways at 860px ([4b45d20](https://github.com/bamr87/law-ai/commit/4b45d20fa68a4878920c76e0d1a9c9b44cd65c0a))
+* **lsat-static:** wrap the card head so Overview does not scroll sideways at 860px ([dea6a15](https://github.com/bamr87/law-ai/commit/dea6a1546101d5ece3b927416756ca70620cfa16)), closes [#270](https://github.com/bamr87/law-ai/issues/270)
+
 ## [0.4.0](https://github.com/bamr87/law-ai/compare/v0.3.3...v0.4.0) (2026-11-18)
 
 
