@@ -21,8 +21,6 @@ already in ``pending_review`` is adopted in place without DROP/CREATE.
 
 from __future__ import annotations
 
-from typing import ClassVar
-
 from django.apps.registry import Apps
 from django.db import migrations, models
 from django.db.backends.base.schema import BaseDatabaseSchemaEditor
@@ -135,7 +133,7 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies: ClassVar[list[tuple[str, str]]] = []
+    dependencies: list[tuple[str, str]] = []
 
     operations = [
         migrations.SeparateDatabaseAndState(
