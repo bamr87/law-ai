@@ -447,6 +447,8 @@ jobs:
   # Release-please PRs are exempt: they only bump versions and changelogs
   # (frontend/package.json trips the `visual` filter), nobody can screenshot a
   # version bump, and no label opts them out, so every release PR failed here.
+  # The head branch must live in this repository: anyone can name a fork's
+  # branch `release-please--x`.
   #
   # The label is read live from the API, not from the event payload: Dependabot
   # (and any bot) adds labels after it opens the PR, so the opening run's
@@ -461,7 +463,8 @@ jobs:
     needs: [spec-gate, changes]
     if: >-
       github.event_name == 'pull_request' &&
-      !startsWith(github.head_ref, 'release-please--') &&
+      !(startsWith(github.head_ref, 'release-please--') &&
+      github.event.pull_request.head.repo.full_name == github.repository) &&
       needs.changes.outputs.visual == 'true'
     permissions:
       contents: read
