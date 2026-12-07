@@ -176,13 +176,17 @@ def test_ci_wires_the_gate_with_a_label_opt_out(repo_root: Path) -> None:
     job = ci["jobs"]["visual-evidence"]
     guard = job["if"]
     assert "needs.changes.outputs.visual" in guard
-    assert "no-visual-change" in guard, "the documented opt-out must be wired"
     assert "pull_request" in guard, "a push has no PR body to inspect"
     assert "release-please--" in guard, (
         "a release-please PR only bumps versions; it has no screen to show"
     )
     assert "changes" in job["needs"]
     steps = yaml.dump(job["steps"])
+    assert "no-visual-change" in steps, "the documented opt-out must be wired"
+    assert "/issues/" in steps and "/labels" in steps, (
+        "the label is read live: a bot adds it after the PR opens, so the "
+        "event payload of the opening run never carries it"
+    )
     assert "scripts/visual_evidence_gate.py" in steps
     assert "PR_BODY" in steps, (
         "the body must reach the script through the environment, not shell "
