@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.5.0](https://github.com/bamr87/law-ai/compare/v0.4.0...v0.5.0) (2026-12-08)
+
+
+### Added
+
+* **assist:** adopt the fleet page bridge (kit v0.1.1) ([940d6f7](https://github.com/bamr87/law-ai/commit/940d6f702a3a4ba04c3f0689ac0c5185ab9426bd))
+* **assist:** let an assistant session see and use this repo's pages ([96c961e](https://github.com/bamr87/law-ai/commit/96c961e2566f050bcb231f0e599c746f57f13c0e))
+* **assist:** mount the page bridge in the root layout ([7784652](https://github.com/bamr87/law-ai/commit/7784652e3041dec711c83a6083cb000570867b97))
+
+
+### Fixed
+
+* **ingestion:** annotate the initial migration's dependencies as the stub declares them ([48eb813](https://github.com/bamr87/law-ai/commit/48eb813c594008811301d3ec76571255558bbdd1))
+* **ingestion:** annotate the initial migration's dependencies as the stub declares them ([2d439cb](https://github.com/bamr87/law-ai/commit/2d439cb6dc7ad196c0999ccc1d2b2c60d8aa32f0))
+* **lsat-static:** wrap the card head so Overview does not scroll sideways at 860px ([4b45d20](https://github.com/bamr87/law-ai/commit/4b45d20fa68a4878920c76e0d1a9c9b44cd65c0a))
+* **lsat-static:** wrap the card head so Overview does not scroll sideways at 860px ([dea6a15](https://github.com/bamr87/law-ai/commit/dea6a1546101d5ece3b927416756ca70620cfa16)), closes [#270](https://github.com/bamr87/law-ai/issues/270)
+
+
+### Documentation
+
+* **assist:** the panel under the dev server, seen in a browser ([15e81ab](https://github.com/bamr87/law-ai/commit/15e81ab42c14962232f16247279232d8d274dbaf))
+
 ## [0.4.0](https://github.com/bamr87/law-ai/compare/v0.3.3...v0.4.0) (2026-11-18)
 
 
