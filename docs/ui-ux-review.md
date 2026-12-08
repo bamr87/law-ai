@@ -131,6 +131,8 @@ Three things that make a screenshot honest rather than decorative:
 
 **The opt-out** is the `no-visual-change` label: apply it to a PR that touches those paths with no visible surface — a pure refactor, a test-only change, a dependency bump. Use the label rather than pasting a token image; the label is reviewable, a fake screenshot is not.
 
+**Release PRs are exempt.** The job does not run when the head branch starts with `release-please--` and lives in this repository: those PRs only bump versions and changelogs, and `frontend/package.json` would otherwise trip the gate. A fork's branch with the same name is not exempt.
+
 Limits worth knowing, stated so nobody over-reads the gate. The body check is a heuristic: it proves something was *attached*, not that the picture is current, of the right screen, or that the link resolves — a broken image link still passes, and so does a hand-written `<img>` in prose, because telling that from a real upload needs a network fetch. A fork contributor cannot label their own PR, which is why the `docs/images/` branch exists as a label-free path: commit the screenshot instead. And the `no-visual-change` label bypasses the gate entirely, by design — it is reviewable, which a token screenshot is not.
 
 ---

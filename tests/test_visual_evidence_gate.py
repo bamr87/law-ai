@@ -174,9 +174,16 @@ def test_ci_wires_the_gate_with_a_label_opt_out(repo_root: Path) -> None:
         (repo_root / ".github" / "workflows" / "ci.yml").read_text()
     )
     job = ci["jobs"]["visual-evidence"]
-    guard = job["if"]
-    assert "needs.changes.outputs.visual" in guard
-    assert "pull_request" in guard, "a push has no PR body to inspect"
+    # The whole condition, so a dropped `!` or an `&&` turned `||` fails here.
+    assert " ".join(job["if"].split()) == (
+        # a push has no PR body to inspect
+        "github.event_name == 'pull_request' && "
+        # a release-please PR only bumps versions, so it has no screen to show;
+        # a fork can use the same branch name, so only this repo's branch counts
+        "!(startsWith(github.head_ref, 'release-please--') && "
+        "github.event.pull_request.head.repo.full_name == github.repository) && "
+        "needs.changes.outputs.visual == 'true'"
+    )
     assert "changes" in job["needs"]
     steps = yaml.dump(job["steps"])
     assert "no-visual-change" in steps, "the documented opt-out must be wired"
