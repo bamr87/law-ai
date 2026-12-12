@@ -69,6 +69,10 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-mock>=3.15.0",
     "pytest-django>=4.9.0",
+    # bamr87/bamr87#1161: CI runs the unit suite with `-n auto`. The Neo4j
+    # fixtures are integration-only (`-m "not integration"` deselects them),
+    # and pytest-django gives each worker its own test database (gw0, gw1, ...).
+    "pytest-xdist>=3.8.0",
     "hypothesis>=6.150.0",
     "factory-boy>=3.3.0",
     "respx>=0.23.0",           # HTTP mocking
