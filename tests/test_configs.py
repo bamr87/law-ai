@@ -435,6 +435,33 @@ def test_local_ai_extra_is_the_telemetry_one(repo_root: Path) -> None:
     )
 
 
+def test_backend_ci_runs_the_unit_suite_in_parallel(repo_root: Path) -> None:
+    """bamr87/bamr87#1161: the backend unit suite runs under pytest-xdist.
+
+    The serial run took ~1219 s of a 30-minute budget. `-n auto` needs the
+    plugin in the `dev` extra CI installs (no version ceiling, per the fleet's
+    latest-dependencies rule), and the coverage floor must ride along.
+    """
+    data = tomllib.loads((repo_root / "backend" / "pyproject.toml").read_text())
+    dev = data["project"]["optional-dependencies"]["dev"]
+    xdist = [d for d in dev if re.match(r"pytest-xdist\b", d)]
+    assert xdist, "pytest-xdist is missing from backend/pyproject.toml [dev]"
+    assert "<" not in xdist[0] and "==" not in xdist[0], (
+        f"pytest-xdist must not be pinned or capped: {xdist[0]}"
+    )
+
+    ci = (repo_root / ".github" / "workflows" / "ci.yml").read_text()
+    runs = [ln for ln in ci.splitlines()
+            if "pytest" in ln and "not integration" in ln and "--cov" in ln]
+    assert len(runs) == 1, f"expected one backend coverage pytest step: {runs}"
+    assert re.search(r"\s-n\s+auto\b", runs[0]), (
+        f"the backend-test step no longer runs in parallel: {runs[0]}"
+    )
+    assert "--cov-report=xml" in runs[0]
+    addopts = data["tool"]["pytest"]["ini_options"]["addopts"]
+    assert "--cov-fail-under=75" in addopts
+
+
 def test_no_per_repo_autopilot_workflows_remain(repo_root: Path) -> None:
     """2026-10-25: the weekly evolve audit and the GitFactory lines moved out.
 

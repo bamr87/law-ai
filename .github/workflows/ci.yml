@@ -296,7 +296,11 @@ jobs:
       - name: Run pytest with coverage
         # Integration tests require Docker fixtures that aren't available here;
         # they run in the dedicated 'Docker-backed Integration Tests' workflow.
-        run: pytest -q -m "not integration" --cov=law_ai --cov-report=xml --cov-report=term
+        # `-n auto` (pytest-xdist, bamr87/bamr87#1161): one worker per runner
+        # CPU. The serial run took ~1219 s; pytest-django suffixes each
+        # worker's test database and pytest-cov combines the workers' data,
+        # so --cov-fail-under and coverage.xml are unchanged.
+        run: pytest -q -n auto -m "not integration" --cov=law_ai --cov-report=xml --cov-report=term
       - uses: actions/upload-artifact@v7
         if: always()
         with:
