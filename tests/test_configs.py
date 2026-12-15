@@ -460,6 +460,12 @@ def test_backend_ci_runs_the_unit_suite_in_parallel(repo_root: Path) -> None:
     assert "--cov-report=xml" in runs[0]
     addopts = data["tool"]["pytest"]["ini_options"]["addopts"]
     assert "--cov-fail-under=75" in addopts
+    # The run must print its "N passed, M skipped" line so the count can be
+    # compared with main's: addopts' `-q` plus a second one (-qq) hides it.
+    quiet = addopts.split().count("-q") + runs[0].split().count("-q")
+    assert quiet <= 1, (
+        f"the backend-test step hides pytest's summary line (-q {quiet}x): {runs[0]}"
+    )
 
 
 def test_no_per_repo_autopilot_workflows_remain(repo_root: Path) -> None:

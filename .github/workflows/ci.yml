@@ -299,8 +299,10 @@ jobs:
         # `-n auto` (pytest-xdist, bamr87/bamr87#1161): one worker per runner
         # CPU. The serial run took ~1219 s; pytest-django suffixes each
         # worker's test database and pytest-cov combines the workers' data,
-        # so --cov-fail-under and coverage.xml are unchanged.
-        run: pytest -q -n auto -m "not integration" --cov=law_ai --cov-report=xml --cov-report=term
+        # so --cov-fail-under and coverage.xml are unchanged. No `-q` here:
+        # addopts already has one, and a second hides the "N passed, M
+        # skipped" line that shows the test count did not change.
+        run: pytest -n auto -m "not integration" --cov=law_ai --cov-report=xml --cov-report=term
       - uses: actions/upload-artifact@v7
         if: always()
         with:
