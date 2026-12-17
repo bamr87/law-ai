@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/bamr87/law-ai/compare/v0.5.0...v0.5.1) (2026-12-17)
+
+
+### Documentation
+
+* harmonize documentation to the fleet docs framework ([#181](https://github.com/bamr87/law-ai/issues/181)) ([52cfa59](https://github.com/bamr87/law-ai/commit/52cfa5916458e8a4cc7593bc36912459ac4935f1))
+
 ## [0.5.0](https://github.com/bamr87/law-ai/compare/v0.4.0...v0.5.0) (2026-12-08)
 
 
