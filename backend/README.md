@@ -24,9 +24,10 @@ The container's actual boot command (see [Dockerfile](Dockerfile)) is `daphne -b
 make test-backend                                             # full backend suite (excludes integration + legalbench)
 docker compose run --rm backend pytest tests/agents/test_foo.py -q  # single test
 docker compose run --rm backend pytest -k "citation" -q       # keyword filter
+docker compose run --rm backend pytest -n auto -m "not integration" -q  # parallel, one worker per CPU (pytest-xdist), as CI runs it
 make test-integration                                          # against real Neo4j/Postgres/Redis
 make test-legalbench                                            # LegalBench eval (pinned to Ollama)
 make test-coverage                                              # --cov=law_ai, htmlcov/
 ```
 
-`backend/pyproject.toml` drives this suite (`--cov-fail-under=75`, markers `unit`/`integration`/`legalbench`, `asyncio_mode=auto`) — distinct from the repo-root [tests/](../tests) orchestrator described in [tests/README.md](../tests/README.md).
+`backend/pyproject.toml` drives this suite (`--cov-fail-under=75`, markers `unit`/`integration`/`legalbench`, `asyncio_mode=auto`). CI's Backend Tests + Coverage job runs it in parallel with `pytest -n auto -m "not integration"` ([pytest-xdist](https://pytest-xdist.readthedocs.io/), in the `dev` extra): pytest-django gives each worker its own test database, coverage is combined across workers, and the Neo4j fixtures are integration-only, so no worker shares graph state. Add `-p no:xdist` (or `-n 0`) to debug a failure serially — distinct from the repo-root [tests/](../tests) orchestrator described in [tests/README.md](../tests/README.md).
