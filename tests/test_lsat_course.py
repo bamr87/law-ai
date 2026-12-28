@@ -51,7 +51,7 @@ def test_the_whole_approved_bank_is_there(course, bank):
     reviewed = {
         file.stem
         for file in (DATA / "library").glob("*.md")
-        if re.search(r"^status: reviewed$", file.read_text(encoding="utf-8"), re.M)
+        if re.search(r"^status: reviewed$", file.read_text(encoding="utf-8"), re.MULTILINE)
     }
     lessons = {lesson["id"] for lesson in course["lessons"]}
     assert reviewed <= lessons
@@ -96,5 +96,5 @@ def test_the_guide_begins_with_the_test_itself(course):
 
 def test_the_release_is_pinned():
     lock = (ROOT / "lsat-site" / "study.lock").read_text(encoding="utf-8")
-    assert re.search(r"^STUDY_URL=https://github\.com/\S+/download/v[\d.]+/\S+$", lock, re.M)
-    assert re.search(r"^STUDY_SHA256=[0-9a-f]{64}$", lock, re.M)
+    assert re.search(r"^STUDY_URL=https://github\.com/\S+/download/v[\d.]+/\S+$", lock, re.MULTILINE)
+    assert re.search(r"^STUDY_SHA256=[0-9a-f]{64}$", lock, re.MULTILINE)

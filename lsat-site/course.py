@@ -61,7 +61,7 @@ def plain(text: str) -> str:
 
 def escape(text: str) -> str:
     text = re.sub(r"([\\*_`\[\]<~|])", r"\\\1", text)
-    return re.sub(r"^(\s*)(#|>|[-+] |\d+[.)] )", r"\1\\\2", text, flags=re.M)
+    return re.sub(r"^(\s*)(#|>|[-+] |\d+[.)] )", r"\1\\\2", text, flags=re.MULTILINE)
 
 
 def bullets(items: list[str], *, ordered: bool = False) -> str:
@@ -69,7 +69,7 @@ def bullets(items: list[str], *, ordered: bool = False) -> str:
 
 
 def table(head: list[str], rows: list[list[str]]) -> str:
-    line = lambda cells: "| " + " | ".join(c.replace("\n", " ") or " " for c in cells) + " |"  # noqa: E731
+    line = lambda cells: "| " + " | ".join(c.replace("\n", " ") or " " for c in cells) + " |"
     return "\n".join([line(head), "|" + " --- |" * len(head), *map(line, rows)])
 
 
