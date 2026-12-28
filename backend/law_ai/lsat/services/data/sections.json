@@ -6,7 +6,7 @@
       "description": "Two scored sections on the LSAT (~24–26 questions each, 35 minutes per section). Each question presents a short argument or set of facts followed by a single multiple-choice prompt. LR tests the ability to analyze, evaluate, and complete arguments — the core daily work of a lawyer.",
       "format": "~25 standalone short-passage questions; 5 answer choices labeled A–E.",
       "timing": "35 minutes per section (~1:25 per question).",
-      "scoring": "Roughly 50% of the scaled score weight (two LR sections out of four scored sections).",
+      "scoring": "About two thirds of the score: around 50 of the 77 scored questions.",
       "skills": [
         "Identify conclusions, premises, and assumptions",
         "Spot reasoning flaws (causal, conditional, sampling, equivocation, …)",
@@ -53,7 +53,7 @@
       "description": "One scored section: four passages (one is typically a comparative pair) drawn from law, humanities, social sciences, and natural sciences, followed by 5–8 questions each. Tests close reading, structural mapping, and the ability to distinguish what the author claims from what the author merely reports.",
       "format": "~27 questions across 4 passage sets; 5 answer choices A–E.",
       "timing": "35 minutes total (~8:30 per passage including reading time).",
-      "scoring": "Roughly 25% of the scaled score weight.",
+      "scoring": "About one third of the score: 27 of the 77 scored questions.",
       "skills": [
         "Map paragraph-by-paragraph structure",
         "Identify main point, author attitude, and tone",
@@ -87,10 +87,10 @@
     {
       "code": "LG",
       "name": "Analytical Reasoning (Logic Games)",
-      "description": "Historically four games per scored section (sequencing, grouping, matching, hybrid). LSAC announced a multi-year phase-out of the dedicated LG section beginning in August 2024 — replaced by an additional Logical Reasoning section on the August 2024 LSAT and beyond. Logic Games remain pedagogically essential: the diagramming skills they develop transfer directly to LR conditional reasoning and to legal exam writing. Practice them.",
+      "description": "Historically four games per scored section (sequencing, grouping, matching, hybrid). The LSAT has had no Logic Games since August 2024: a second scored section of Logical Reasoning took their place. They are kept here as training. The diagramming skills they develop transfer to conditional questions in Logical Reasoning.",
       "format": "Each game presents a setup + ~3–6 rules followed by 5–7 questions sharing the same setup; 5 answer choices A–E.",
       "timing": "35 minutes per section (~8:30 per game).",
-      "scoring": "Phasing out for the operational LSAT in 2024–2025; still scored on older PrepTests and many practice batteries.",
+      "scoring": "Not on the test since August 2024. Older PrepTests still have a scored section of games.",
       "skills": [
         "Translate constraints into compact diagrams",
         "Forced inferences (chain rules together)",
@@ -112,7 +112,7 @@
       ],
       "references": [
         {
-          "title": "LSAC — LSAT Format Update (LG phase-out)",
+          "title": "LSAC — About the LSAT (the sections it has today)",
           "url": "https://www.lsac.org/lsat/taking-lsat/about-lsat"
         },
         {
@@ -126,7 +126,7 @@
       "name": "Argumentative Writing",
       "description": "A single unscored writing task taken separately from the multiple-choice exam. You are given a debatable issue, the principal positions on it, and several perspectives to reason from; you argue for one position and answer the other. Law schools receive the essay itself, so it is read rather than scored — which makes it the one section where the quality of your prose is seen directly by an admissions reader.",
       "format": "One prompt: an issue, two positions, and three or more supplied perspectives. You produce an essay of your own; there are no answer choices.",
-      "timing": "An untimed pre-writing period followed by 35 minutes of writing.",
+      "timing": "15 minutes to read and plan, then 35 minutes to write.",
       "scoring": "Not scored and not part of the 120-180 scaled score. The unedited essay is sent to every school you apply to, and a completed writing sample is required before a score is released.",
       "skills": [
         "Take and hold a defensible position",

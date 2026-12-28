@@ -5,8 +5,8 @@
 
 ## Visual evidence
 
-<!-- REQUIRED for any change under frontend/ or lsat-static/ that a user could
-     see. Delete this section only for a change with no visible surface.
+<!-- REQUIRED for any change under frontend/, lsat-static/ or lsat-site/ that a
+     user could see. Delete this section only for a change with no visible surface.
 
      Attach images (drag into the box, or reference files committed under
      docs/images/ with a raw.githubusercontent URL — a repo-relative path does
@@ -17,7 +17,7 @@
      not whether the screen reads correctly.
 
      THIS IS ENFORCED. The `Visual Evidence Gate` job in ci.yml fails a PR
-     that touches frontend/ or lsat-static/ with no image in this body and no
+     that touches one of them with no image in this body and no
      new or changed file under docs/images/. If the change genuinely has no
      visible surface, add the `no-visual-change` label instead of deleting the
      requirement. -->

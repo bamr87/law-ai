@@ -1,0 +1,4 @@
+# The release of https://github.com/bash-365/study that builds the site (lsat-site/build).
+# To take a newer one, change both lines, and look at the site.
+STUDY_URL=https://github.com/bash-365/study/releases/download/v0.1.0/study.tar.gz
+STUDY_SHA256=74620382f39d9436ea00270e89aa32386150f3bf5a3c090e5b6125c3458dcdb3

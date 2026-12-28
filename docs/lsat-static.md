@@ -1,6 +1,8 @@
 # The LSAT static site (`lsat-static/`)
 
-> The architecture of the static LSAT site — how practice content reaches the GitHub Pages export, what gates it, and which specs shaped it.
+> The architecture of the static LSAT site before `lsat-site/` — how practice content reaches the export, what gates it, and which specs shaped it.
+
+**No longer published.** GitHub Pages serves [`lsat-site/`](../lsat-site/README.md) since December 2026 ([ADR 0010](adr/0010-lsat-site-on-the-shared-platform.md)). This program is kept, with its tests, because the design sync and the parity audit read its components (BL-20261228-01).
 
 The LSAT module ships to learners through two surfaces. The platform Lab (`frontend/`, `/lsat`) talks to `/api/lsat/*` and carries everything that needs a backend: the tutor, authoring, the HITL proposals queue, validation. The **static site** is a serverless snapshot of the practice content — a Next.js app built with `output: 'export'` and published to GitHub Pages, with the whole question bank imported at build time so the published site makes zero network calls for content.
 

@@ -1,9 +1,9 @@
-# Deploy the static LSAT practice site (Next.js static export) to GitHub Pages.
+# Build the LSAT study site (lsat-site/) and publish it to https://bamr87.github.io/law-ai/.
 #
-# Source: lsat-static/ — a Next.js app built with `output: 'export'`. The LSAT
-# bank is imported at build time from lsat-static/content.json (the
-# HITL-approved artifact refreshed by `make lsat-export`, drift-gated by
-# tests/test_lsat_site.py), so the published site is fully serverless.
+# lsat-site/build exports the approved bank at build time and runs a pinned release of the study
+# platform on it, so there is no snapshot to refresh: a change of the bank on main is live after this
+# run. A pull request only builds. The platform refuses a course with a broken link, an unknown field
+# or an exam that has too few questions, and that fails the run.
 #
 # One-time repo setup: Settings → Pages → Source: "GitHub Actions".
 
@@ -12,97 +12,50 @@ name: deploy-lsat-pages
 on:
   push:
     branches: [main]
-    paths:
-      # The published site is built entirely from lsat-static/ — content.json
-      # included. Source-bank paths are deliberately NOT listed: a change under
-      # backend/law_ai/lsat/services/data/ does not reach the site until
-      # `make lsat-export` refreshes lsat-static/content.json, and listing them
-      # produced no-op deploys that looked like the site had been updated when
-      # it had not (spec 046).
-      - "lsat-static/**"
+    paths: &sources
+      - "lsat-site/**"
+      - "backend/law_ai/lsat/services/data/**"
+      - "backend/law_ai/lsat/factory/taxonomy.py"
       - ".github/workflows/deploy-lsat-pages.yml"
+  pull_request:
+    paths: *sources
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-# One deploy at a time; don't cancel a production deploy mid-flight.
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: lsat-static
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Node
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
-          cache: npm
-          cache-dependency-path: lsat-static/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build static export
-        env:
-          # GitHub project Pages serve under /<repo>/ — set the base path so
-          # _next assets resolve. (next.config.mjs also defaults to /law-ai.)
-          PAGES_BASE_PATH: /${{ github.event.repository.name }}
-        run: npm run build
-
-      - name: Sanity-check the export
-        run: |
-          test -f out/index.html
-          test -s content.json
-          # actions/deploy-pages does not run Jekyll, but keep _next safe anyway.
-          touch out/.nojekyll
-
-      # Viewport measurements against the export that is about to ship
-      # (spec 051 / BL-20260901-03): header heights, 44px touch targets, no
-      # horizontal overflow, sticky passage column. jsdom cannot measure any
-      # of it, so this drives a real browser. Browsers come from the image the
-      # action already has; the driver is pinned in package-lock.json.
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
-
-      - name: Measure the export in a real browser
-        env:
-          PAGES_BASE_PATH: /${{ github.event.repository.name }}
-        run: npx playwright test
-
-      - name: Upload Playwright report
-        if: failure()
-        uses: actions/upload-artifact@v7
+      - run: lsat-site/build _site "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+      - uses: actions/upload-pages-artifact@v5
         with:
-          name: lsat-static-playwright-${{ github.run_id }}
-          path: lsat-static/test-results/
-          retention-days: 14
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: lsat-static/out
+          path: _site
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    # One deploy at a time; don't cancel a production deploy mid-flight.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v5

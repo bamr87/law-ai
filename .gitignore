@@ -143,3 +143,6 @@ ds-bundle/
 # The fleet's spec-driven kit, cached by tools/fleet-kit.sh when this repo is
 # not checked out inside the bamr87/bamr87 hub (a sparse clone; never source)
 .fleet/
+
+# The built LSAT site (lsat-site/build _site)
+_site/

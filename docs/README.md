@@ -39,7 +39,7 @@
 | [`docs/lsat-library.md`](lsat-library.md) | The LSAT knowledge library: where articles and the concept catalog live, the entry template and Markdown dialect, search, and the maintenance loop. |
 | [`docs/lsat-playbooks.md`](lsat-playbooks.md) | LSAT question-type playbooks: how each type is recognised and solved, how bank items get their type stamp, and the Diagnose-first exercise, contrast variations and judge-driven rewrites built on them. |
 | [`docs/lsat-solve-guides.md`](lsat-solve-guides.md) | The solve-guide runbook: what a guide is, where it lives, and how guides are backfilled, judged and promoted through the review queue. |
-| [`docs/lsat-static.md`](lsat-static.md) | The architecture of the static LSAT site — how practice content reaches the GitHub Pages export, what gates it, and which specs shaped it. |
+| [`docs/lsat-static.md`](lsat-static.md) | The architecture of the static LSAT site before `lsat-site/` — how practice content reaches the export, what gates it, and which specs shaped it. |
 | [`docs/lsat-synthesis.md`](lsat-synthesis.md) | The deterministic item-synthesis engine: skeletons whose keys a finite-model checker proves, domain packs that vary the surface, and difficulty that is measured rather than declared. |
 | [`docs/philosophy.md`](philosophy.md) | What we believe law *is*, what that makes a legal-intelligence system responsible for, and which of those beliefs are binding rules rather than opinions. |
 | [`docs/prd.md`](prd.md) | The product requirements for Law AI — problem, users, goals, prioritized features, agent specifications, UX and the roadmap; open work is tracked in [BACKLOG.md](../BACKLOG.md). |

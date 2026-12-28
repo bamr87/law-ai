@@ -63,6 +63,7 @@ jobs:
             visual:
               - 'frontend/**'
               - 'lsat-static/**'
+              - 'lsat-site/**'
 
   # The fleet's spec gate, consumed BY REFERENCE (bamr87/bamr87
   # .github/workflows/spec-gate.yml; kit templates/spec-driven; this repo's

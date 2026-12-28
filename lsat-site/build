@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# lsat-site/build <directory> [address] - builds the LSAT site, with the release in study.lock.
+# It needs Node 22 or later, and Python 3.12. STUDY=<path to dist> takes your own build of study instead.
+set -euo pipefail
+out=$(realpath -m "${1:?lsat-site/build <directory> [address]}")
+cd "$(dirname "$(readlink -f "$0")")"
+
+if [[ -z ${STUDY:-} ]]; then
+  # shellcheck source=/dev/null
+  source ./study.lock
+  STUDY=${XDG_CACHE_HOME:-$HOME/.cache}/law-ai/study/$STUDY_SHA256
+  if [[ ! -e $STUDY/study.mjs ]]; then
+    new=$(mktemp -d)
+    trap 'rm -rf "${new:?}"' EXIT
+    curl --proto '=https' --retry 3 -fsSL "$STUDY_URL" -o "$new/study.tar.gz"
+    echo "$STUDY_SHA256  $new/study.tar.gz" | sha256sum -c --quiet -
+    mkdir -p "$STUDY"
+    tar xzf "$new/study.tar.gz" -C "$STUDY" --strip-components=1
+  fi
+fi
+
+course=$(mktemp)
+trap 'rm -rf "${new:-}" "$course"' EXIT
+python3 course.py >"$course"
+node "$STUDY/study.mjs" build "$course" --out "$out" ${2:+--url "$2"}

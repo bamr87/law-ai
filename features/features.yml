@@ -63,6 +63,15 @@ features:
     surface: ui
     link: "backend/law_ai/lsat"
     docs: "docs/prd.md"
+  - id: LAWAI-023
+    title: "LSAT study site"
+    description: "https://bamr87.github.io/law-ai/: every article, playbook, concept and question of the approved bank as a static site, with explained practice, timed sections in today's format and the one from August 2027, spaced review of what was missed, argumentative writing with a rubric, and progress that stays in the browser. Built by lsat-site/ with a pinned release of the platform that the LPIC-1 course uses too."
+    implemented: true
+    status: shipped
+    prd: ["§5"]
+    surface: ui
+    link: "lsat-site/"
+    docs: "lsat-site/README.md"
   - id: LAWAI-006
     title: "Matters workspace"
     description: "Matter-scoped workspaces in the backend `matters` app; maps to PRD Phase 2 user workspaces."

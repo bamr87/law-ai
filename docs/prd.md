@@ -213,6 +213,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [LAWAI-003](../features/features.yml) | Interactive knowledge graph explorer | tbd | [`backend/law_ai/graph`](../backend/law_ai/graph) · [`docs/prd.md`](prd.md) | §5 |
 | [LAWAI-004](../features/features.yml) | Analysis Studio | tbd | [`backend/law_ai/analysis`](../backend/law_ai/analysis) · [`docs/prd.md`](prd.md) | §5, §8 |
 | [LAWAI-005](../features/features.yml) | LSAT Learning Lab | partial | [`backend/law_ai/lsat`](../backend/law_ai/lsat) · [`docs/prd.md`](prd.md) | §5 |
+| [LAWAI-023](../features/features.yml) | LSAT study site | shipped | [`lsat-site/`](../lsat-site) · [`lsat-site/README.md`](../lsat-site/README.md) | §5 |
 | [LAWAI-006](../features/features.yml) | Matters workspace | tbd | [`backend/law_ai/matters`](../backend/law_ai/matters) · [`docs/prd.md`](prd.md) | §5 |
 | [LAWAI-007](../features/features.yml) | Provenance and audit log | shipped | [`backend/law_ai/audit`](../backend/law_ai/audit) · [`docs/constitution.md`](constitution.md) | §9 |
 | [LAWAI-008](../features/features.yml) | LegalBench evaluation harness | shipped | [`backend/law_ai/eval`](../backend/law_ai/eval) · [`docs/constitution.md`](constitution.md) | §3 |
@@ -235,7 +236,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 
 | Requirement | Features |
 | --- | --- |
-| §5 | LAWAI-001, LAWAI-002, LAWAI-003, LAWAI-004, LAWAI-005, LAWAI-006, LAWAI-009, LAWAI-010 |
+| §5 | LAWAI-001, LAWAI-002, LAWAI-003, LAWAI-004, LAWAI-005, LAWAI-023, LAWAI-006, LAWAI-009, LAWAI-010 |
 | §7 | LAWAI-002 |
 | §8 | LAWAI-004 |
 | §9 | LAWAI-007 |

@@ -24,6 +24,7 @@ ADRs are the canonical place to record decisions that **deviate from or amend** 
 | 0007  | [xAI as a sanctioned runtime provider](0007-xai-runtime-provider.md) | accepted | §1 (product-runtime LLM policy — vendor closure), §2 (tech stack) |
 | 0008  | [Retire the test pillar](0008-retire-test-pillar.md) | accepted | §12 (I5 retired); amends 0003 (Pillar A removed) |
 | 0009  | [Git as the record for the core-schema layer](0009-git-record-store.md) | proposed | none amended; operates inside §1, §4, §5, §12 I1 |
+| 0010  | [The LSAT site is made by the platform that other courses share](0010-lsat-site-on-the-shared-platform.md) | proposed | §2 (the published site is no Next.js program) |
 
 `0002` was never assigned an ADR; the sequence intentionally jumps 0001 → 0003 rather than renumbering later entries.
 
