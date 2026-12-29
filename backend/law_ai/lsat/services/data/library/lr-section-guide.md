@@ -12,7 +12,7 @@ related: [lr-assumption-family, lr-strengthen-and-weaken, lr-flaw-family, lr-inf
 tags: [logical-reasoning, section-guide, families]
 status: reviewed
 last_reviewed: 2026-09-03
-revision: 1
+revision: 2
 references:
   - title: LSAC — Logical Reasoning
     url: https://www.lsac.org/lsat/taking-lsat/test-format/logical-reasoning
@@ -20,7 +20,7 @@ references:
 
 ## The section
 
-Two scored 35-minute sections, roughly 25 questions each. Each question is a short stimulus — usually 30 to 90 words — followed by one stem and five choices. Because both scored LR sections count, this section is close to half your score, and it is where a study plan should concentrate. See [[article:lsat-exam-architecture]].
+Two scored 35-minute sections, roughly 25 questions each. Each question is a short stimulus — usually 30 to 90 words — followed by one stem and five choices. Because both scored LR sections count, this section is about two thirds of your score, and it is where a study plan should concentrate. See [[article:lsat-exam-architecture]].
 
 Question difficulty is not uniform and is loosely ordered: the first eight or so are typically approachable, questions ten through twenty carry the weight, and the last few are often the hardest on the section. That ordering is what makes triage possible; see [[article:pacing-and-time-management]].
 
@@ -71,7 +71,7 @@ The same routine works across every family, and running it in order is what sepa
 
 ## Key takeaways
 
-- Two scored sections, roughly half the exam. Concentrate study time here.
+- Two scored sections, about two thirds of the score. Concentrate study time here.
 - Seven families; classify from the stem before reading the stimulus.
 - Stem, structure, pre-phrase, eliminate — in that order, every time.
 - Difficulty rises through the section, which is what makes triage viable.

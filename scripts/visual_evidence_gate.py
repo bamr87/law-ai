@@ -58,7 +58,7 @@ import sys
 from pathlib import Path
 
 #: Paths whose change requires visual evidence.
-VISUAL_PREFIXES = ("frontend/", "lsat-static/")
+VISUAL_PREFIXES = ("frontend/", "lsat-static/", "lsat-site/")
 
 #: Files under those paths that cannot change what a screen looks like on
 #: their own. A lockfile-only diff (a Dependabot security bump of a transitive
@@ -136,7 +136,7 @@ def evaluate(body: str, paths: list[str]) -> tuple[bool, str]:
     visual = touches_visual_paths(paths)
     if not visual:
         return True, (
-            "No visual frontend/ or lsat-static/ files changed (lockfiles do "
+            "No visual frontend/, lsat-static/ or lsat-site/ files changed (lockfiles do "
             "not count); gate does not apply."
         )
 

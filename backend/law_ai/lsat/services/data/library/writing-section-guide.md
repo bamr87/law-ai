@@ -12,7 +12,7 @@ related: [writing-argumentative-method, lr-principle-family]
 tags: [writing, argumentative, essay, section-guide]
 status: reviewed
 last_reviewed: 2026-09-03
-revision: 1
+revision: 2
 references:
   - title: LSAC — LSAT Argumentative Writing
     url: https://www.lsac.org/lsat/taking-lsat/test-format/lsat-writing
@@ -36,7 +36,7 @@ Perspectives: housing shortage severity; existing green space
               per resident; construction timeline; maintenance cost.
 ```
 
-You have a short pre-writing period and then 35 minutes to draft. Nothing is scored for length, and nobody is counting words.
+You have 15 minutes to read and plan, and then 35 minutes to draft. Nothing is scored for length, and nobody is counting words.
 
 ## What readers are actually looking for
 

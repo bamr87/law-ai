@@ -54,7 +54,8 @@ make test-legalbench
 |---|---|
 | `backend/` | Django (ASGI) API, agents, the LLM provider chain, ingestion, the LSAT content factory |
 | `frontend/` | Next.js App Router platform app |
-| `lsat-static/` | Static LSAT study site published to GitHub Pages (`make lsat-export` snapshots the bank) |
+| `lsat-site/` | The LSAT study site on GitHub Pages: an exporter for the bank, and a pinned release of the [study](https://github.com/bash-365/study) platform |
+| `lsat-static/` | The site before it (Next.js). Not published any more, and kept until the design sync no longer needs its components |
 | `lawmode/` | The imported [bamr87/lawmode](https://github.com/bamr87/lawmode) legal reviewer for developers (its own README and tooling; runs from inside `lawmode/`) |
 | `specs/`, `BACKLOG.md` | The spec packages and the append-only backlog — the record of what shipped and what is next |
 | `docs/` | Architecture, data model, agent roles, the constitution, ADRs, the PRD, runbooks; `docs/history/` keeps the original proposal and planning notes |
